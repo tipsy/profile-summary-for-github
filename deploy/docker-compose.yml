@@ -1,0 +1,19 @@
+# profile-summary-for-github on the same server as Argus (for now). Built from the Dockerfile in the repo root.
+# Argus's Caddy does HTTPS and reaches the app over the shared network "web"; the site is in site.caddy.
+# Deploy with ./deploy/deploy.sh.
+name: profile-summary
+
+services:
+  profile-summary:
+    build: ..
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      JAVA_TOOL_OPTIONS: -Xmx256m
+    mem_limit: 450m
+    networks:
+      - web
+
+networks:
+  web:
+    external: true

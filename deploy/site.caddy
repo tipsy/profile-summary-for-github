@@ -1,0 +1,10 @@
+# profile-summary-for-github.com in Argus's Caddy (imported from /opt/sites).
+# The sslip.io name is for trying the app on this server before DNS is moved; remove it afterwards.
+profile-summary-for-github.com, www.profile-summary-for-github.com, profile-summary.5-222-67-12.sslip.io {
+	encode gzip
+	# A deploy stops the old container before the new one listens: hold requests instead of answering 502.
+	reverse_proxy profile-summary:7070 {
+		lb_try_duration 30s
+		lb_try_interval 250ms
+	}
+}
