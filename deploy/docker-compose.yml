@@ -11,6 +11,8 @@ services:
     environment:
       JAVA_TOOL_OPTIONS: -Xmx256m
     mem_limit: 450m
+    cpus: 1.0 # never both cores: Argus shares this server
+    cpu_shares: 512 # Argus and Caddy have 2048: they win when the CPU is busy
     networks:
       - web
 
