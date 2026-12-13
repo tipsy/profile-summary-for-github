@@ -16,7 +16,7 @@ fi
 echo "Deploying $(git log -1 --format='%h %s') to $SERVER"
 
 remote='
-  set -e
+  set -eo pipefail
   test -f /opt/@APP@/deploy/.env || { echo "Missing /opt/@APP@/deploy/.env: fill it in from deploy/.env.example" >&2; exit 1; }
   docker network inspect web >/dev/null 2>&1 || docker network create web >/dev/null
   rm -rf /opt/@APP@-new && mkdir /opt/@APP@-new && tar -x -C /opt/@APP@-new
